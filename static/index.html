@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aura — Open Agentic Web</title>
+<meta name="description" content="Aura, a sovereign browser agent that discovers peer agents and asks a human before sensitive actions.">
+<link rel="stylesheet" href="styles.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Aura — Accelerated Ultimate Robotic Agent","applicationCategory":"DeveloperApplication","operatingSystem":"Web browser"}
+</script>
+</head>
+<body>
+<main class="shell">
+  <header class="glass hero">
+    <svg class="face" viewBox="0 0 120 120" role="img" aria-label="Aura robot face">
+      <rect x="18" y="26" width="84" height="72" rx="24" fill="rgba(0,71,171,.35)" stroke="#7db4ff" stroke-width="2"/>
+      <circle cx="45" cy="58" r="7" fill="#bfe0ff"/><circle cx="75" cy="58" r="7" fill="#bfe0ff"/>
+      <path d="M42 82 Q60 94 78 82" fill="none" stroke="#bfe0ff" stroke-width="3" stroke-linecap="round"/>
+      <line x1="60" y1="26" x2="60" y2="12" stroke="#7db4ff" stroke-width="3"/><circle cx="60" cy="10" r="5" fill="#7db4ff"/>
+    </svg>
+    <div>
+      <h1>Aura</h1>
+      <p class="sub">Accelerated Ultimate Robotic Agent · Open Agentic Web</p>
+      <p id="identity" class="pill">…</p>
+      <p class="honest" data-i18n="honest">Real local tools, no live model claimed. Sensitive actions need your approval first.</p>
+    </div>
+    <button id="lang" class="ghost" type="button">PL</button>
+  </header>
+
+  <section class="grid">
+    <article class="glass">
+      <h2 data-i18n="peers">Peer agents in this browser</h2>
+      <p data-i18n="peersHint">Open this page in a second tab — the two Auras discover each other and can exchange tasks.</p>
+      <ul id="peers" class="list"><li class="muted" data-i18n="noPeers">No peers yet.</li></ul>
+      <h3 data-i18n="discover">Discover by agent card</h3>
+      <div class="row">
+        <input id="cardUrl" type="url" placeholder="https://example.org/agent-card.json" aria-label="Agent card URL">
+        <button id="fetchCard" type="button" data-i18n="fetch">Fetch card</button>
+      </div>
+      <ul id="cards" class="list"></ul>
+    </article>
+
+    <article class="glass">
+      <h2 data-i18n="sendTask">Send a task</h2>
+      <label><span data-i18n="target">Target agent</span>
+        <select id="target"><option value="aura">aura (server /a2a)</option></select>
+      </label>
+      <label><span data-i18n="capability">Capability</span>
+        <select id="capability">
+          <option>agent.ping</option>
+          <option selected>text.analyze</option>
+          <option>memory.recall</option>
+          <option>memory.write</option>
+        </select>
+      </label>
+      <label><span data-i18n="text">Text / note / query</span>
+        <textarea id="payload" rows="3">Aura discovers other agents and asks a human before sensitive actions.</textarea>
+      </label>
+      <button id="send" type="button" data-i18n="send">Send task.request</button>
+      <div id="approval"></div>
+    </article>
+  </section>
+
+  <section class="glass">
+    <h2 data-i18n="log">Protocol log</h2>
+    <pre id="log" aria-live="polite"></pre>
+  </section>
+
+  <footer class="muted">
+    <span data-i18n="cardHere">My agent card:</span> <a href="/agent-card.json">/agent-card.json</a> ·
+    <a href="/discover">/discover</a> · <a href="/health">/health</a>
+  </footer>
+</main>
+<script src="app.js"></script>
+</body>
+</html>
