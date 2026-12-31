@@ -1,5 +1,9 @@
 # Aura — Open Agentic Web Edition
 
+## Project status and scope
+
+This edition demonstrates an approval-first agentic browser concept. It does not include a connected LLM in this edition; memory and interactions are local/demo scope. Sensitive actions require human approval, and an approval record is not proof that the underlying action was executed. Add authentication and rate limiting before exposing any deployment publicly.
+
 **Aura (Accelerated Ultimate Robotic Agent)** is a sovereign browser agent
 built for the Open Agentic Web: agents that live in the browser, discover
 each other, exchange tasks — and never run a sensitive action without a
